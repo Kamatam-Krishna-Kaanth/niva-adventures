@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Niva Adventures | Outdoor Experiences Karnataka</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Niva Adventures offers school camps, monsoon trekking and corporate outings across Karnataka.">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Poppins,sans-serif;color:#222}
+a{text-decoration:none;color:inherit}
+html{scroll-behavior:smooth}
+section{padding:90px 8%}
+
+/* ================= HEADER ================= */
+header{
+position:fixed;
+top:0;
+width:100%;
+height:90px;
+background:#111;
+color:#fff;
+z-index:1000;
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:0 6%;
+}
+
+/* LEFT NAV */
+.nav-left{
+display:flex;
+align-items:center;
+gap:22px;
+transition:.4s;
+}
+.nav-left.shifted{
+margin-left:140px;
+}
+
+/* CENTER NAV (About / Gallery) */
+.nav-center{
+display:flex;
+align-items:center;
+gap:22px;
+margin-left:240px;
+transition:.4s;
+}
+.nav-center.shifted{
+margin-left:0;
+}
+
+/* RIGHT NAV */
+.nav-right{
+font-size:14px;
+text-align:right;
+line-height:1.4;
+}
+
+/* ================= LOGO ================= */
+.logo-center{
+position:fixed;
+top:18px;
+left:50%;
+transform:translateX(-50%);
+text-align:center;
+z-index:2000;
+transition:.4s;
+}
+.logo-center img{
+width:95px;height:95px;
+border-radius:50%;
+border:4px solid #fff;
+background:#fff;
+}
+.logo-center span{
+display:block;
+margin-top:6px;
+font-weight:700;
+letter-spacing:1px;
+color:#fff;
+}
+
+/* LOGO SCROLLED */
+.logo-center.scrolled{
+top:14px;
+left:6%;
+transform:none;
+}
+.logo-center.scrolled img{
+width:60px;height:60px;
+}
+.logo-center.scrolled span{display:none}
+
+/* ================= HERO ================= */
+.hero{
+margin-top:90px;
+min-height:90vh;
+display:flex;
+align-items:center;
+background:url("bg.jpg") center/cover no-repeat;
+}
+.hero-box{
+background:#fff;
+padding:60px;
+border-radius:30px;
+max-width:560px;
+}
+.hero-box h1{font-size:44px;margin-bottom:20px}
+.hero-box p{font-size:17px;line-height:1.6}
+
+/* ================= ANIMATION ================= */
+.fade{opacity:0;transform:translateY(40px);transition:1s}
+.fade.show{opacity:1;transform:none}
+
+/* ================= ACTIVITIES ================= */
+.activities{background:#f8f8f8;text-align:center}
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:30px
+}
+.card{
+background:#fff;border-radius:24px;overflow:hidden
+}
+.card img{width:100%;height:230px;object-fit:cover;transition:.4s}
+.card:hover img{transform:scale(1.08)}
+.card-body{padding:25px}
+
+/* ================= SPLIT ================= */
+.split{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:60px;
+align-items:center
+}
+.split img{width:100%;height:420px;object-fit:cover}
+ul{list-style:none;margin-top:20px}
+li{margin:10px 0}
+li::before{content:"✓ ";color:#2eaf3d;font-weight:700}
+
+/* ================= BUTTONS ================= */
+.btn{
+display:inline-block;
+margin-top:25px;
+background:#2eaf3d;
+color:#fff;
+padding:14px 30px;
+border-radius:30px;
+font-weight:600
+}
+
+/* ================= FLOATING ================= */
+.up-btn{
+  position:fixed;
+  bottom:100px;
+  right:25px;
+  width:48px;
+  height:48px;
+  border-radius:50%;
+  background:#111;
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  z-index:3000;
+}
+.float-btn{
+position:fixed;
+z-index:3000;
+width:54px;height:54px;
+border-radius:50%;
+color:#fff;
+display:flex;
+align-items:center;
+justify-content:center;
+cursor:pointer;
+}
+.whatsapp{bottom:25px;right:25px;background:#25d366}
+.contact-main{bottom:90px;left:25px;background:#111}
+
+.contact-options{
+  position:fixed;
+  bottom:155px;   /* 🔥 moved up */
+  left:25px;
+  display:none;
+  flex-direction:column;
+  gap:12px;
+}
+.contact-options a{
+width:50px;height:50px;
+border-radius:50%;
+background:#111;color:#fff;
+display:flex;align-items:center;justify-content:center
+}
+
+/* ================= FOOTER ================= */
+footer{
+background:#111;color:#ccc;
+padding:60px 8%;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:40px
+}
+footer img{width:90px;border-radius:50%}
+
+/* ================= MOBILE ================= */
+.hamburger{
+  display:none;
+  font-size:26px;
+  cursor:pointer;
+  position:fixed;
+  top:28px;
+  left:20px;
+  z-index:3500;
+  transition:.3s;
+}
+
+/* Hamburger when scrolled */
+.hamburger.scrolled{
+  left:auto;
+  right:20px;
+}
+.mobile-menu{
+  position:fixed;
+  top:0;
+  right:-100%;
+  width:80%;
+  height:100vh;
+  background:#111;
+  color:#fff;
+  padding:40px;
+  transition:.4s;
+  z-index:4000;
+}
+
+.mobile-menu.active{
+  right:0;
+}
+
+.mobile-menu a{
+  display:block;
+  margin:18px 0;
+  font-size:18px;
+}
+
+.mobile-menu .close-btn{
+  position:absolute;
+  top:20px;
+  right:25px;
+  font-size:26px;
+  cursor:pointer;
+}
+
+
+@media(max-width:900px){
+  .nav-left,.nav-center,.nav-right{display:none}
+  .hamburger{display:block}
+  .hero{justify-content:center}
+  .hero-box{margin:20px}
+  .split{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="nav-left" id="navLeft">
+    <a href="#home">Home</a>
+    <a href="#activities">Activities</a>
+    <a href="#locations">Locations</a>
+    <a href="#experts">Experts</a>
+    <a href="#contact">Contact</a>
+  </div>
+
+  <div class="nav-center" id="navCenter">
+    <a href="about.html">About Us</a>
+    <a href="gallery.html">Gallery</a>
+  </div>
+
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">☰</div>
+
+  <div class="nav-right">
+    📞 7619643288<br>
+    ✉ nivaadventures@gmail.com
+  </div>
+</header>
+
+<div class="logo-center" id="logo">
+  <img src="Logo.jpeg">
+  <span>NIVA ADVENTURES</span>
+</div>
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="menu">
+  <div class="close-btn" onclick="toggleMenu()">✕</div>
+
+  <a href="#home" onclick="toggleMenu()">Home</a>
+  <a href="#activities" onclick="toggleMenu()">Activities</a>
+  <a href="#locations" onclick="toggleMenu()">Locations</a>
+  <a href="#experts" onclick="toggleMenu()">Experts</a>
+  <a href="about.html" onclick="toggleMenu()">About Us</a>
+  <a href="gallery.html" onclick="toggleMenu()">Gallery</a>
+  <a href="book-now.html" onclick="toggleMenu()">Book Now</a>
+</div>
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-box fade">
+    <h1>Explore Karnataka Through Adventure</h1>
+    <p>Curated outdoor experiences across Karnataka — from school camps and monsoon treks to corporate team adventures.</p>
+    <a href="#activities" class="btn">Explore Activities</a>
+    <a href="book-now.html" class="btn" style="margin-left:12px">Book Now</a>
+  </div>
+</section>
+
+<!-- ACTIVITIES -->
+<section class="activities fade" id="activities">
+<h2>Adventure Experiences</h2>
+<div class="cards">
+  <div class="card">
+    <img src="Kid.jpeg">
+    <div class="card-body">
+      <h3>School Camps</h3>
+      <p>Zip Line, Low Rope & Team Building programs.</p>
+      <a href="school-camp.html" class="btn">Learn More</a>
+    </div>
+  </div>
+  <div class="card">
+    <img src="monsoon4.jpeg">
+    <div class="card-body">
+      <h3>Monsoon Trekking</h3>
+      <p>Guided treks across Western Ghats.</p>
+      <a href="monsoon-trek.html" class="btn">Learn More</a>
+    </div>
+  </div>
+  <div class="card">
+    <img src="Corp 1.jpeg">
+    <div class="card-body">
+      <h3>Corporate Outings</h3>
+      <p>Leadership & outdoor engagement.</p>
+      <a href="corporate.html" class="btn">Learn More</a>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- DARE TO EXPLORE -->
+<section class="split fade">
+<div>
+  <h5 style="color:#2eaf3d">DARE TO EXPLORE</h5>
+  <h2>Monsoon Trekking & Corporate Outings</h2>
+  <ul>
+    <li>Western Ghats & forest trails</li>
+    <li>Leadership & team bonding</li>
+    <li>Certified guides</li>
+  </ul>
+</div>
+<img src="monsoon.jpeg">
+</section>
+
+<!-- STUDENTS -->
+<section class="split fade">
+<img src="Low Rope 1.jpeg">
+<div>
+  <h5 style="color:#2eaf3d">EVENTS FOR STUDENTS</h5>
+  <h2>School Camps & Student Adventures</h2>
+  <ul>
+    <li>Zip Line adventures</li>
+    <li>Low Rope obstacle courses</li>
+    <li>Team building & trust activities</li>
+  </ul>
+  <a href="#activities" class="btn">View Activities</a>
+</div>
+</section>
+
+<!-- LOCATIONS -->
+<section id="locations">
+<h2>Locations Across Karnataka</h2>
+<p>Western Ghats, forest regions, grasslands & outdoor zones.</p>
+</section>
+
+<!-- EXPERTS -->
+<section id="experts">
+<h2>Guided by Experts</h2>
+<p>Certified trek leaders and trained facilitators.</p>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+<div>
+  <img src="Logo.jpeg">
+  <p>Niva Adventures<br>Outdoor Experiences Across Karnataka</p>
+</div>
+
+<div>
+  <h4>Quick Links</h4>
+  <a href="#activities">Adventure Experiences</a><br>
+  <a href="#locations">Locations</a><br>
+  <a href="#experts">Experts</a><br>
+  <a href="about.html">About Us</a><br>
+  <a href="gallery.html">Gallery</a>
+</div>
+
+<div>
+  <h4>Programs</h4>
+  <a href="school-camp.html">School Camps</a><br>
+  <a href="monsoon-trek.html">Monsoon Trekking</a><br>
+  <a href="corporate.html">Corporate Outings</a>
+</div>
+
+<div>
+  <h4>Contact</h4>
+  <p>📞 7619643288</p>
+  <p>✉ nivaadventures@gmail.com</p>
+  <a href="https://www.instagram.com/niva.ventures.antics" target="_blank">
+    <i class="fab fa-instagram"></i>
+  </a>
+</div>
+</footer>
+
+<!-- FLOATING -->
+<div class="float-btn whatsapp" onclick="window.open('https://wa.me/917619643288')">
+<i class="fab fa-whatsapp"></i>
+</div>
+
+<div class="float-btn contact-main" onclick="toggleContact()">
+  <i class="fa fa-phone"></i>
+</div>
+
+<div class="contact-options" id="contactOptions">
+  <a href="tel:7619643288"><i class="fa fa-phone"></i></a>
+  <a href="mailto:nivaadventures@gmail.com"><i class="fa fa-envelope"></i></a>
+</div>
+
+<script>
+const fades=document.querySelectorAll(".fade");
+const logo=document.getElementById("logo");
+const navLeft=document.getElementById("navLeft");
+const navCenter=document.getElementById("navCenter");
+const hamburger=document.getElementById("hamburger");
+const menu=document.getElementById("menu");
+
+window.addEventListener("scroll",()=>{
+  fades.forEach(f=>{
+    if(f.getBoundingClientRect().top < window.innerHeight-100){
+      f.classList.add("show");
+    }
+  });
+
+  if(window.scrollY > 50){
+    logo.classList.add("scrolled");
+    navLeft.classList.add("shifted");
+    navCenter.classList.add("shifted");
+    hamburger.classList.add("scrolled"); // 🔥 move hamburger right
+  }else{
+    logo.classList.remove("scrolled");
+    navLeft.classList.remove("shifted");
+    navCenter.classList.remove("shifted");
+    hamburger.classList.remove("scrolled");
+  }
+});
+
+function toggleMenu(){
+  menu.classList.toggle("active");
+
+  // Change icon ☰ <-> ✕
+  if(menu.classList.contains("active")){
+    hamburger.innerHTML = "✕";
+  }else{
+    hamburger.innerHTML = "☰";
+  }
+}
+
+function toggleContact(){
+  const c=document.getElementById("contactOptions");
+  c.style.display = c.style.display==="flex" ? "none" : "flex";
+}
+</script>
+<div class="up-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  ↑
+</div>
+
+</body>
+</html>
